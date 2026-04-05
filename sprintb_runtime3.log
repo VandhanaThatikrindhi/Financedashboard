@@ -1,0 +1,84 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.5)
+
+2026-04-03T14:22:42.860+05:30  INFO 13696 --- [           main] c.f.FinanceDashboardApplication          : Starting FinanceDashboardApplication v1.0.0 using Java 17.0.12 with PID 13696 (C:\Users\vrahu\Downloads\org\target\finance-dashboard-1.0.0.jar started by vrahu in C:\Users\vrahu\Downloads\org)
+2026-04-03T14:22:42.870+05:30  INFO 13696 --- [           main] c.f.FinanceDashboardApplication          : No active profile set, falling back to 1 default profile: "default"
+2026-04-03T14:22:46.655+05:30  INFO 13696 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-04-03T14:22:46.928+05:30  INFO 13696 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 229 ms. Found 2 JPA repository interfaces.
+2026-04-03T14:22:48.989+05:30  INFO 13696 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-04-03T14:22:49.020+05:30  INFO 13696 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-03T14:22:49.022+05:30  INFO 13696 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-04-03T14:22:49.113+05:30  INFO 13696 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-03T14:22:49.118+05:30  INFO 13696 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 5927 ms
+2026-04-03T14:22:49.604+05:30  INFO 13696 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-04-03T14:22:49.798+05:30  INFO 13696 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-04-03T14:22:49.934+05:30  INFO 13696 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-04-03T14:22:50.690+05:30  INFO 13696 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-04-03T14:22:50.768+05:30  INFO 13696 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-04-03T14:22:51.562+05:30  INFO 13696 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3f0c6b3c
+2026-04-03T14:22:51.566+05:30  INFO 13696 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-04-03T14:22:51.741+05:30  WARN 13696 --- [           main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-04-03T14:22:54.908+05:30  INFO 13696 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: 
+    alter table transactions 
+       drop 
+       foreign key FKqwv7rmvc8va8rep7piikrojds
+Hibernate: 
+    drop table if exists transactions
+Hibernate: 
+    drop table if exists users
+Hibernate: 
+    create table transactions (
+        amount decimal(15,2) not null,
+        date date not null,
+        is_deleted bit not null,
+        created_at datetime(6),
+        id bigint not null auto_increment,
+        updated_at datetime(6),
+        user_id bigint not null,
+        category varchar(50) not null,
+        notes varchar(255),
+        type enum ('INCOME','EXPENSE') not null,
+        primary key (id)
+    ) engine=InnoDB
+Hibernate: 
+    create table users (
+        active bit not null,
+        is_deleted bit not null,
+        created_at datetime(6),
+        id bigint not null auto_increment,
+        updated_at datetime(6),
+        username varchar(50) not null,
+        email varchar(100) not null,
+        full_name varchar(100),
+        password varchar(255) not null,
+        role enum ('USER','ANALYST','ADMIN') not null,
+        primary key (id)
+    ) engine=InnoDB
+Hibernate: 
+    alter table users 
+       add constraint UK_r43af9ap4edm43mmtq01oddj6 unique (username)
+Hibernate: 
+    alter table users 
+       add constraint UK_6dotkott2kjsp8vw4d0m25fb7 unique (email)
+Hibernate: 
+    alter table transactions 
+       add constraint FKqwv7rmvc8va8rep7piikrojds 
+       foreign key (user_id) 
+       references users (id)
+2026-04-03T14:22:55.811+05:30  INFO 13696 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-04-03T14:22:58.726+05:30  INFO 13696 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-04-03T14:23:01.554+05:30  WARN 13696 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-04-03T14:23:02.915+05:30  INFO 13696 --- [           main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@68955382, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@682f9202, org.springframework.security.web.context.SecurityContextHolderFilter@78288298, org.springframework.security.web.header.HeaderWriterFilter@c7eb2a9, org.springframework.web.filter.CorsFilter@5d3e24e2, org.springframework.security.web.authentication.logout.LogoutFilter@6dafdb99, com.financedashboard.security.JwtAuthFilter@6a6e410c, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@1e0ccdd6, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@5f849a79, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@280cc940, org.springframework.security.web.session.SessionManagementFilter@37f37699, org.springframework.security.web.access.ExceptionTranslationFilter@234a21e9, org.springframework.security.web.access.intercept.AuthorizationFilter@4a094674]
+2026-04-03T14:23:03.790+05:30  INFO 13696 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+2026-04-03T14:23:03.841+05:30  INFO 13696 --- [           main] c.f.FinanceDashboardApplication          : Started FinanceDashboardApplication in 23.556 seconds (process running for 25.07)
+2026-04-03T14:23:03.847+05:30  INFO 13696 --- [           main] com.financedashboard.config.DataSeeder   : Data seeding is currently disabled. Starting with an empty user database.
+^C2026-04-03T14:29:50.298+05:30  INFO 13696 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-04-03T14:29:50.360+05:30  INFO 13696 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-04-03T14:29:50.414+05:30  INFO 13696 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

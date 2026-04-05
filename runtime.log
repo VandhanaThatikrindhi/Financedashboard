@@ -1,0 +1,99 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.5)
+
+2026-04-03T14:14:53.730+05:30  INFO 17168 --- [           main] c.f.FinanceDashboardApplication          : Starting FinanceDashboardApplication v1.0.0 using Java 17.0.12 with PID 17168 (C:\Users\vrahu\Downloads\org\target\finance-dashboard-1.0.0.jar started by vrahu in C:\Users\vrahu\Downloads\org)
+2026-04-03T14:14:53.742+05:30  INFO 17168 --- [           main] c.f.FinanceDashboardApplication          : No active profile set, falling back to 1 default profile: "default"
+2026-04-03T14:14:57.293+05:30  INFO 17168 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-04-03T14:14:57.467+05:30  INFO 17168 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 151 ms. Found 2 JPA repository interfaces.
+2026-04-03T14:14:59.253+05:30  INFO 17168 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-04-03T14:14:59.281+05:30  INFO 17168 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-03T14:14:59.282+05:30  INFO 17168 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-04-03T14:14:59.391+05:30  INFO 17168 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-03T14:14:59.394+05:30  INFO 17168 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 5329 ms
+2026-04-03T14:14:59.847+05:30  INFO 17168 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-04-03T14:15:00.066+05:30  INFO 17168 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-04-03T14:15:00.170+05:30  INFO 17168 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-04-03T14:15:01.045+05:30  INFO 17168 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-04-03T14:15:01.158+05:30  INFO 17168 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-04-03T14:15:01.760+05:30  INFO 17168 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6249a08d
+2026-04-03T14:15:01.764+05:30  INFO 17168 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-04-03T14:15:01.932+05:30  WARN 17168 --- [           main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-04-03T14:15:04.611+05:30  INFO 17168 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: 
+    alter table transactions 
+       drop 
+       foreign key FKqwv7rmvc8va8rep7piikrojds
+Hibernate: 
+    drop table if exists transactions
+Hibernate: 
+    drop table if exists users
+Hibernate: 
+    create table transactions (
+        amount decimal(15,2) not null,
+        date date not null,
+        is_deleted bit not null,
+        created_at datetime(6),
+        id bigint not null auto_increment,
+        updated_at datetime(6),
+        user_id bigint not null,
+        category varchar(50) not null,
+        notes varchar(255),
+        type enum ('INCOME','EXPENSE') not null,
+        primary key (id)
+    ) engine=InnoDB
+Hibernate: 
+    create table users (
+        active bit not null,
+        is_deleted bit not null,
+        created_at datetime(6),
+        id bigint not null auto_increment,
+        updated_at datetime(6),
+        username varchar(50) not null,
+        email varchar(100) not null,
+        full_name varchar(100),
+        password varchar(255) not null,
+        role enum ('USER','ANALYST','ADMIN') not null,
+        primary key (id)
+    ) engine=InnoDB
+Hibernate: 
+    alter table users 
+       add constraint UK_r43af9ap4edm43mmtq01oddj6 unique (username)
+Hibernate: 
+    alter table users 
+       add constraint UK_6dotkott2kjsp8vw4d0m25fb7 unique (email)
+Hibernate: 
+    alter table transactions 
+       add constraint FKqwv7rmvc8va8rep7piikrojds 
+       foreign key (user_id) 
+       references users (id)
+2026-04-03T14:15:05.070+05:30  INFO 17168 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-04-03T14:15:08.260+05:30  INFO 17168 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-04-03T14:15:11.046+05:30  WARN 17168 --- [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'dashboardController' defined in URL [jar:nested:/C:/Users/vrahu/Downloads/org/target/finance-dashboard-1.0.0.jar/!BOOT-INF/classes/!/com/financedashboard/controller/DashboardController.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'dashboardServiceImpl' defined in URL [jar:nested:/C:/Users/vrahu/Downloads/org/target/finance-dashboard-1.0.0.jar/!BOOT-INF/classes/!/com/financedashboard/service/impl/DashboardServiceImpl.class]: Unsatisfied dependency expressed through constructor parameter 2: No qualifying bean of type 'com.financedashboard.mapper.TransactionMapper' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}
+2026-04-03T14:15:11.050+05:30  INFO 17168 --- [           main] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-04-03T14:15:11.061+05:30  INFO 17168 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-04-03T14:15:11.099+05:30  INFO 17168 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-04-03T14:15:11.101+05:30  INFO 17168 --- [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-04-03T14:15:11.138+05:30  INFO 17168 --- [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-04-03T14:15:11.196+05:30 ERROR 17168 --- [           main] o.s.b.d.LoggingFailureAnalysisReporter   : 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Parameter 2 of constructor in com.financedashboard.service.impl.DashboardServiceImpl required a bean of type 'com.financedashboard.mapper.TransactionMapper' that could not be found.
+
+
+Action:
+
+Consider defining a bean of type 'com.financedashboard.mapper.TransactionMapper' in your configuration.
+
